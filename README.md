@@ -45,26 +45,28 @@ npm run uninstall-plugin
 
 1. 打开 [高德开放平台控制台](https://console.amap.com/dev/key/app) → 创建应用
 2. 添加 Key，**服务平台选「Web 端 (JS API)」**
-3. 拿到 `Key` 和 `安全密钥 securityJsCode`，二选一配置：
+3. 拿到 `Key` 和 `安全密钥 securityJsCode`，任选一种方式配置：
 
 **方式 A — 环境变量（推荐，最干净）**
 
 ```bash
-set AMAP_JS_KEY=你的Key
-set AMAP_SECURITY_JS_CODE=你的安全密钥
+# Windows (PowerShell)
+$env:AMAP_JS_KEY="你的Key"
+$env:AMAP_SECURITY_JS_CODE="你的安全密钥"
+
+# macOS / Linux
+export AMAP_JS_KEY="你的Key"
+export AMAP_SECURITY_JS_CODE="你的安全密钥"
 ```
 
-**方式 B — 写入 DSH 本地设置**（该文件在 `~/.dsh/` 下，不进仓库）
+**方式 B — 写入本地文件**（在 `~/.dsh/` 下，不进仓库，也不会被其它功能覆盖）
 
-`~/.dsh/storages/campus-map/settings.json`：
+`~/.dsh/storages/campus-map/amap.json`：
 
 ```json
 {
-  "version": 1,
-  "amap": {
-    "key": "你的 JS API Key",
-    "security": "你的 securityJsCode"
-  }
+  "key": "你的 JS API Key",
+  "security": "你的 securityJsCode"
 }
 ```
 
@@ -111,6 +113,7 @@ node build.mjs    # 同上
 
 - 标记：`~/.dsh/storages/campus-map/markers.json`
 - 设置：`~/.dsh/storages/campus-map/settings.json`
+- 高德密钥（若用方式 B）：`~/.dsh/storages/campus-map/amap.json`
 
 这两个文件都在用户自己的机器上，插件不会上传到任何服务器。
 

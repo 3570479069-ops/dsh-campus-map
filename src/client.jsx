@@ -12,7 +12,7 @@ const NS = 'campusMap'
 
 const AMAP_PLUGINS = 'AMap.PlaceSearch,AMap.Scale,AMap.ToolBar,AMap.ControlBar,AMap.Driving,AMap.Walking,AMap.Riding'
 
-const CONFIG_HINT = '未配置高德 Key：在 $DSH_HOME/storages/campus-map/settings.json 的 amap 字段填入自己的 JS API Key 与安全密钥，或设置环境变量 AMAP_JS_KEY / AMAP_SECURITY_JS_CODE 后重启 DSH'
+const CONFIG_HINT = '未配置高德 Key：请在 ~/.dsh/storages/campus-map/amap.json 填入 { "key": "...", "security": "..." }，或设置环境变量 AMAP_JS_KEY / AMAP_SECURITY_JS_CODE 后重启 DSH'
 const MARKER_API = '/campus-map/api/markers'
 const AMAP_API = '/campus-map/api/amap'
 const SETTINGS_API = '/campus-map/api/settings'
