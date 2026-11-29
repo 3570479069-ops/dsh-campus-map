@@ -1,0 +1,26 @@
+# 依赖
+node_modules/
+package-lock.json
+
+# 本地密钥 / 个人配置（绝不提交）
+src/config.local.js
+.env
+.env.*
+settings.local.json
+*.local.js
+
+# 个人数据（插件运行时写在这里，不会出现在仓库，保险起见再挡一层）
+markers.json
+settings.json
+*.bak-campus-*
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# 构建临时
+.tmp/
+dist/

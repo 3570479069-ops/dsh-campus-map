@@ -1,0 +1,4 @@
+# 校园 3D 地图面板：宿主半提供搜索代理 + 数据持久化，浏览器半注册侧边栏入口。
+- insert:
+    - id: campus-map
+      name: dsh-campus-map

@@ -1,0 +1,38 @@
+{
+  "name": "dsh-campus-map",
+  "version": "0.1.0",
+  "description": "校园 3D 地图：高德底图 + 2D/3D 切换 + 地点标记（行程/待办）+ 智能搜索定位，DSH 左侧栏常驻面板。",
+  "type": "module",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["lib", "locale", "cordis.patch.yml", "icon.svg"],
+  "icon": "./icon.svg",
+  "engines": { "node": "^22.19.0 || >=24.0.0", "dsh": ">=0.2.0-rc.1" },
+  "keywords": ["dsh-plugin", "deepseek-harness", "map", "amap", "3d", "campus", "todo", "schedule"],
+  "scripts": {
+    "build": "node build.mjs",
+    "install-plugin": "node build.mjs && node install.mjs",
+    "uninstall-plugin": "node install.mjs --uninstall"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "manifestVersion": 1,
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
