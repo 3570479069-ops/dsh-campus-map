@@ -1,1 +1,6 @@
-{ "meta": { "title": "Campus 3D Map", "description": "AMap base layer with 2D/3D switching, place markers (trips/todos), and search-to-locate." } }
+{
+  "meta": {
+    "title": "Campus 3D Map",
+    "description": "AMap base layer with 2D/3D switching, place markers, search-to-locate, and timetable import that generates class trips with books and weather notes."
+  }
+}

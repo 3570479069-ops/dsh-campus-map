@@ -1,7 +1,7 @@
 {
   "name": "dsh-campus-map",
-  "version": "0.1.0",
-  "description": "校园 3D 地图：高德底图 + 2D/3D 切换 + 地点标记（行程/待办）+ 智能搜索定位，DSH 左侧栏常驻面板。",
+  "version": "0.2.0",
+  "description": "校园 3D 地图：高德底图 + 2D/3D 切换 + 地点标记 + 课表导入自动生成上课行程（带书 / 天气提醒），DSH 左侧栏常驻面板。",
   "type": "module",
   "license": "MIT",
   "main": "lib/index.js",
@@ -12,12 +12,32 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "files": ["lib", "locale", "cordis.patch.yml", "icon.svg"],
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg"
+  ],
   "icon": "./icon.svg",
-  "engines": { "node": "^22.19.0 || >=24.0.0", "dsh": ">=0.2.0-rc.1" },
-  "keywords": ["dsh-plugin", "deepseek-harness", "map", "amap", "3d", "campus", "todo", "schedule"],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0-rc.1"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "map",
+    "amap",
+    "3d",
+    "campus",
+    "todo",
+    "schedule",
+    "timetable",
+    "weather"
+  ],
   "scripts": {
     "build": "node build.mjs",
+    "test": "node test/full-test.mjs && node test/locale-check.mjs && node test/build-check.mjs && node test/idempotent-test.mjs && node test/merge-test.mjs && node test/visual-check.mjs",
     "install-plugin": "node build.mjs && node install.mjs",
     "uninstall-plugin": "node install.mjs --uninstall"
   },
@@ -25,7 +45,9 @@
     "esbuild": "^0.28.2"
   },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "manifestVersion": 1,
     "client": {
       "platform": "web",

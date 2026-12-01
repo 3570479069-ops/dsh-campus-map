@@ -11,6 +11,7 @@ settings.local.json
 # 插件运行时数据（实际写在 ~/.dsh，保险起见再挡一层）
 markers.json
 settings.json
+timetable.json
 *.bak-campus-*
 
 # 编辑器 / 系统
